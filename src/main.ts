@@ -1,7 +1,7 @@
 import express from 'express';
 import { logger } from './logger.js'; 
-import productRouter from './routes/product.routes.js';
-import orderRouter from './routes/order.routes.js';
+import productRouter from './routers/product.routes.js';
+import orderRouter from './routers/order.routes.js';
 
 const app = express();
 const port = 3000;
