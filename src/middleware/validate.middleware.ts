@@ -11,8 +11,11 @@ export function validate(schema: ZodSchema, target: Target = "body") {
             return res.status(400).json({ error: result.error.flatten() });
         }
 
-        
-        req[target] = result.data;
+        Object.defineProperty(req, target, {
+            value: result.data,
+            writable: true,
+            configurable: true,
+        });
         next();
     };
 }
